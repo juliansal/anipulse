@@ -1,0 +1,53 @@
+{
+  "name": "api",
+  "version": "1.0.0",
+  "description": "",
+  "main": "app.js",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "tsx watch src/app.ts",
+    "build": "tsup",
+    "typecheck": "tsc --noEmit",
+    "start:local": "npm run build && npm start",
+    "start": "node dist/app.js",
+    "contract:emit": "prisma contract emit"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@types/pg": "^8.23.1",
+    "env-schema": "^8.0.2",
+    "fastify": "^5.12.9",
+    "pg": "^8.23.1",
+    "pino": "^10.4.0",
+    "temporal-polyfill": "^1.0.9"
+  },
+  "devDependencies": {
+    "@prisma/orm-family-sql": "8.0.0-rc.28",
+    "@prisma/orm-framework": "8.0.0-rc.28",
+    "@prisma/orm-postgres": "8.0.0-rc.28",
+    "@prisma/orm-target-postgres": "8.0.0-rc.28",
+    "@prisma/orm-toolchain": "8.0.0-rc.28",
+    "@types/node": "^24.19.5",
+    "ajv": "^8.20.0",
+    "dotenv": "^18.0.10",
+    "prisma": "8.0.0-rc.43",
+    "tsup": "^9.0.0",
+    "tsx": "^4.23.16",
+    "typescript": "^7.0.2"
+  },
+  "tsup": {
+    "entry": [
+      "src/app.ts"
+    ],
+    "format": [
+      "esm"
+    ],
+    "sourcemap": true,
+    "minify": true
+  }
+}
